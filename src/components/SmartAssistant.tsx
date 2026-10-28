@@ -1,0 +1,24 @@
+import { useState } from 'react'
+import { ArrowRight, Compass, ExternalLink, Info, MapPin, ShieldCheck, Users } from 'lucide-react'
+import type { AssistantAnswers, Page } from '../types'
+import { getSafetyRecommendations } from '../utils/safetyGuidance'
+
+const initialAnswers: AssistantAnswers = { feelsUnsafe: '', trustedPersonAvailable: null, needsRoutePlan: null }
+export function SmartAssistant({ onNavigate }: { onNavigate: (page: Page) => void }) {
+  const [answers, setAnswers] = useState<AssistantAnswers>(initialAnswers)
+  const [submitted, setSubmitted] = useState(false)
+  const [error, setError] = useState('')
+  const recommendations = submitted ? getSafetyRecommendations(answers) : []
+  function update<K extends keyof AssistantAnswers>(key: K, value: AssistantAnswers[K]) { setAnswers((current) => ({ ...current, [key]: value })); setSubmitted(false); setError('') }
+  function submit() { if (!answers.feelsUnsafe || answers.trustedPersonAvailable === null || answers.needsRoutePlan === null) { setError('Please answer each question to see guidance.'); return } setSubmitted(true); setError('') }
+  return <>
+    <div className="assistant-disclaimer"><Info size={18} /><p><strong>General guidance only.</strong> KAVACH does not detect or verify danger, make predictions, or contact anyone. Use your judgment and contact local emergency services directly if you face immediate danger.</p></div>
+    <section className="panel assistant-questionnaire"><div className="panel-title"><span className="panel-icon purple"><Compass size={19} /></span><div><h2>Take a moment to check in</h2><p>Your answers stay on this page and are not saved or shared.</p></div></div>
+      <fieldset className="question-group"><legend>Do you feel unsafe right now?</legend><div className="choice-row">{([{ value: 'yes', label: 'Yes' }, { value: 'unsure', label: 'Unsure' }, { value: 'no', label: 'No' }] as const).map(({ value, label }) => <button type="button" className={`choice-button ${answers.feelsUnsafe === value ? 'selected' : ''}`} aria-pressed={answers.feelsUnsafe === value} key={value} onClick={() => update('feelsUnsafe', value)}>{label}</button>)}</div></fieldset>
+      <fieldset className="question-group"><legend>Is someone you trust available to contact?</legend><div className="choice-row">{([{ value: true, label: 'Yes' }, { value: false, label: 'No' }] as const).map(({ value, label }) => <button type="button" className={`choice-button ${answers.trustedPersonAvailable === value ? 'selected' : ''}`} aria-pressed={answers.trustedPersonAvailable === value} key={label} onClick={() => update('trustedPersonAvailable', value)}>{label}</button>)}</div></fieldset>
+      <fieldset className="question-group"><legend>Would you like help thinking through a safer route?</legend><div className="choice-row">{([{ value: true, label: 'Yes' }, { value: false, label: 'No' }] as const).map(({ value, label }) => <button type="button" className={`choice-button ${answers.needsRoutePlan === value ? 'selected' : ''}`} aria-pressed={answers.needsRoutePlan === value} key={label} onClick={() => update('needsRoutePlan', value)}>{label}</button>)}</div></fieldset>
+      {error && <p className="form-error" role="alert">{error}</p>}<button className="button button-primary" onClick={submit}>Show general guidance <ArrowRight size={16} /></button>
+    </section>
+    {submitted && <section className="recommendations-panel" aria-live="polite"><div className="recommendations-heading"><span className="overview-icon green"><ShieldCheck size={19} /></span><div><span className="eyebrow">BASED ON YOUR ANSWERS</span><h2>Options to consider</h2></div></div><div className="recommendation-list">{recommendations.map((recommendation, index) => <article className="recommendation-card" key={`${recommendation.action}-${index}`}><span className="recommendation-number">{index + 1}</span><div className="recommendation-copy"><strong>{recommendation.title}</strong><p>{recommendation.reason}</p></div>{recommendation.action === 'contacts' && <button className="text-link" onClick={() => onNavigate('contacts')}><Users size={15} /> Contacts</button>}{recommendation.action === 'toolkit' && <button className="text-link" onClick={() => onNavigate('toolkit')}>Toolkit <ArrowRight size={15} /></button>}{recommendation.action === 'public-place' && <a className="text-link" href="https://www.google.com/maps/search/public+places+near+me" target="_blank" rel="noreferrer"><MapPin size={15} /> Explore nearby places <ExternalLink size={12} /></a>}{recommendation.action === 'route-info' && <span className="route-reminder">Check your local authority’s official information</span>}</article>)}</div><p className="recommendations-note">These are rule-based suggestions derived only from your selected answers. They are not verified safety assessments or guarantees.</p></section>}
+  </>
+}

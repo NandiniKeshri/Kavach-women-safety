@@ -1,0 +1,11 @@
+export type Location = { latitude: number; longitude: number; accuracy?: number; acquiredAt?: string }
+export type Contact = { id: string; name: string; phone: string; createdAt: string }
+export type EmergencyEvent = { id: string; createdAt: string; location: Location | null; status: 'TEST ALERT — SIMULATED' }
+export type Page = 'home' | 'contacts' | 'history' | 'toolkit' | 'assistant' | 'about'
+export type CheckInStatus = 'active' | 'safe' | 'cancelled' | 'overdue'
+export type SafetyCheckIn = { id: string; durationMinutes: number; deadline: number; status: CheckInStatus; updatedAt: string }
+export type EmergencyNumber = { id: string; country: string; label: string; phone: string }
+export type PersonalEmergencyInfo = { name: string; bloodType: string; allergies: string; medications: string; medicalNotes: string; emergencyAddress: string; additionalNotes: string }
+export type ChecklistItem = { id: string; label: string; checked: boolean }
+export type AssistantAnswers = { feelsUnsafe: 'yes' | 'unsure' | 'no' | ''; trustedPersonAvailable: boolean | null; needsRoutePlan: boolean | null }
+export type SafetyRecommendation = { title: string; reason: string; action: 'contacts' | 'public-place' | 'route-info' | 'toolkit' }
