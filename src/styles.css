@@ -40,3 +40,194 @@ body{background:#0b1020;color:#e8eaf4;font-family:Inter,ui-sans-serif,system-ui,
 @media(max-width:780px){.mobile-nav{gap:0}.mobile-nav button{flex:1;min-width:0;padding:0 1px}.mobile-nav button span{font-size:8px}.overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:570px){.toolkit-columns{grid-template-columns:1fr}.personal-info-panel{grid-column:auto}.checkin-panel{padding:17px}.checkin-start-row{flex-wrap:wrap}.checkin-start-row label{width:100%}.checkin-start-row select{flex:1}.checkin-clock{font-size:27px;min-width:90px}.checkin-active{gap:12px;padding:12px}.number-form{grid-template-columns:1fr}.number-form label:nth-of-type(3),.number-form .button{grid-column:auto}.personal-info-form{grid-template-columns:1fr;gap:10px}.personal-info-form label:nth-of-type(6),.personal-info-form label:nth-of-type(7){grid-column:auto}.emergency-number{flex-wrap:wrap}.emergency-number>div{flex-basis:calc(100% - 40px)}.emergency-number .button{margin-left:auto}.assistant-questionnaire,.recommendations-panel{padding:16px}.choice-button{min-width:72px;flex:1}.recommendation-card{align-items:flex-start;flex-wrap:wrap}.recommendation-card .text-link,.route-reminder{margin-left:38px}.mobile-nav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mobile-nav button svg{width:17px;height:17px}}
 @media(max-width:350px){.mobile-nav button span{font-size:7px}.checkin-actions{flex-wrap:wrap}.checkin-actions .button{flex:1}.emergency-number .button{padding:7px}.welcome-heading h1{font-size:28px}}
+/* =====================================
+   KAVACH - WHITE & SOFT LAVENDER THEME
+   ===================================== */
+
+:root {
+  color-scheme: light;
+
+  --navy: #29213D;
+  --muted: #817990;
+  --line: #EAE4F2;
+
+  --bg-main: #F8F7FC;
+  --bg-soft: #F1ECF8;
+  --card-bg: #FFFFFF;
+
+  --primary: #A78BFA;
+  --primary-dark: #7052C7;
+}
+
+/* Main background */
+html,
+body,
+#root,
+.app-shell,
+.main-area {
+  background: #F8F7FC !important;
+  color: #29213D !important;
+}
+
+/* Sidebar */
+.sidebar {
+  background: #FFFFFF !important;
+  color: #29213D !important;
+  border-right: 1px solid #EAE4F2 !important;
+}
+
+.brand,
+.brand small,
+.nav-item,
+.nav-item.active,
+.side-label,
+.version {
+  color: #51436D !important;
+}
+
+.brand-mark {
+  background: #EDE5FA !important;
+  color: #7052C7 !important;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  background: #F0EAF9 !important;
+  color: #7052C7 !important;
+}
+
+.nav-current {
+  background: #A78BFA !important;
+}
+
+/* Top navigation */
+.topbar,
+.mobile-nav {
+  background: #FFFFFF !important;
+  border-color: #EAE4F2 !important;
+  color: #29213D !important;
+}
+
+/* Page headings */
+.page-heading h1,
+.section-heading h2,
+.panel-title h2,
+.list-heading h2 {
+  color: #29213D !important;
+}
+
+/* White cards and panels */
+.location-card,
+.overview-card,
+.panel,
+.about-card,
+.history-list,
+.recommendations-panel,
+.modal {
+  background: #FFFFFF !important;
+  color: #29213D !important;
+  border: 1px solid #EAE4F2 !important;
+  box-shadow: 0 5px 20px rgba(112, 82, 199, 0.06) !important;
+}
+
+/* Text */
+.location-card h3,
+.contact-info strong,
+.history-content h2,
+.about-card h3,
+.overview-card > strong {
+  color: #29213D !important;
+}
+
+.location-description,
+.overview-caption,
+.contact-info a,
+.history-content p,
+.about-card p {
+  color: #817990 !important;
+}
+
+/* Lavender accents */
+.card-icon,
+.overview-icon.purple,
+.panel-icon.purple,
+.avatar,
+.count-badge,
+.empty-icon {
+  background: #F0EAF9 !important;
+  color: #7052C7 !important;
+}
+
+/* Buttons */
+.button-primary {
+  background: #7052C7 !important;
+  color: #FFFFFF !important;
+}
+
+.button-light {
+  background: #F0EAF9 !important;
+  color: #7052C7 !important;
+}
+
+.button-outline {
+  background: #FFFFFF !important;
+  color: #51436D !important;
+  border: 1px solid #E4DCEF !important;
+}
+
+/* Forms */
+input,
+textarea,
+select {
+  background: #FFFFFF !important;
+  color: #29213D !important;
+  border-color: #E4DCEF !important;
+}
+
+/* Smart assistant and toolkit */
+.recommendations-panel,
+.recommendation-card,
+.choice-button,
+.countdown-option {
+  background: #F8F6FC !important;
+  color: #51436D !important;
+  border-color: #EAE4F2 !important;
+}
+
+.recommendation-copy strong,
+.recommendations-heading h2,
+.question-group legend {
+  color: #29213D !important;
+}
+
+.recommendation-copy p {
+  color: #817990 !important;
+}
+
+/* Keep SOS emergency design red */
+.sos-card {
+  background: linear-gradient(115deg, #302447, #604080) !important;
+}
+
+.sos-button,
+.button-danger {
+  background: #DF4E5D !important;
+  color: #FFFFFF !important;
+}
+
+/* Keep warnings visible */
+.assistant-disclaimer {
+  background: #FFF8EC !important;
+  color: #80643A !important;
+  border-color: #F3E5C8 !important;
+}
+
+@media (max-width: 780px) {
+  .mobile-nav button {
+    color: #817990 !important;
+  }
+
+  .mobile-nav button.selected {
+    color: #7052C7 !important;
+  }
+}
