@@ -1,6 +1,6 @@
 export type Location = { latitude: number; longitude: number; accuracy?: number; acquiredAt?: string }
-export type Contact = { id: string; name: string; phone: string; createdAt: string }
-export type EmergencyEvent = { id: string; createdAt: string; location: Location | null; status: 'TEST ALERT — SIMULATED' }
+export type Contact = { id: string; name: string; phone: string; createdAt: string; smsOptIn?: boolean }
+export type EmergencyEvent = { id: string; createdAt: string; location: Location | null; status: 'TEST ALERT — SIMULATED' | 'SOS SMS ACCEPTED'; acceptedRecipients?: number; totalRecipients?: number }
 export type Page = 'home' | 'contacts' | 'history' | 'toolkit' | 'assistant' | 'about'
 export type CheckInStatus = 'active' | 'safe' | 'cancelled' | 'overdue'
 export type SafetyCheckIn = { id: string; durationMinutes: number; deadline: number; status: CheckInStatus; updatedAt: string }

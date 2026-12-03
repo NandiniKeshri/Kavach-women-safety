@@ -21,7 +21,7 @@ export const getContacts = (): Contact[] => {
   if (!value || typeof value !== 'object') return false
   const item = value as Partial<Contact>
   return typeof item.id === 'string' && typeof item.name === 'string' && typeof item.phone === 'string'
-  }).map((item) => ({ ...item, name: item.name.trim(), phone: item.phone.trim(), createdAt: typeof item.createdAt === 'string' ? item.createdAt : new Date(0).toISOString() }))
+  }).map((item) => ({ ...item, name: item.name.trim(), phone: item.phone.trim(), createdAt: typeof item.createdAt === 'string' ? item.createdAt : new Date(0).toISOString(), smsOptIn: item.smsOptIn === true }))
 }
 export const saveContacts = (value: Contact[]) => localStorage.setItem(CONTACTS_KEY, JSON.stringify(value))
 export const getEvents = (): EmergencyEvent[] => {
@@ -31,7 +31,14 @@ export const getEvents = (): EmergencyEvent[] => {
   if (!value || typeof value !== 'object') return false
   const item = value as Partial<EmergencyEvent>
   return typeof item.id === 'string' && typeof item.createdAt === 'string' && (!item.location || (typeof item.location === 'object' && Number.isFinite(item.location.latitude) && Number.isFinite(item.location.longitude)))
-  }).map((item) => ({ id: item.id, createdAt: item.createdAt, location: isValidLocation(item.location) ? item.location : null, status: 'TEST ALERT — SIMULATED' }))
+  }).map((item) => ({
+    id: item.id,
+    createdAt: item.createdAt,
+    location: isValidLocation(item.location) ? item.location : null,
+    status: item.status === 'SOS SMS ACCEPTED' ? 'SOS SMS ACCEPTED' : 'TEST ALERT — SIMULATED',
+    acceptedRecipients: Number.isInteger(item.acceptedRecipients) ? item.acceptedRecipients : undefined,
+    totalRecipients: Number.isInteger(item.totalRecipients) ? item.totalRecipients : undefined,
+  }))
 }
 export const saveEvents = (value: EmergencyEvent[]) => localStorage.setItem(EVENTS_KEY, JSON.stringify(value))
 export const getCheckIn = (): SafetyCheckIn | null => {

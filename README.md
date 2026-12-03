@@ -49,7 +49,7 @@ Location is requested only after a user action and requires browser permission. 
 
 Emergency phone numbers are supplied and verified by the user for their country or region. KAVACH has no default emergency numbers and never places a call automatically; choosing Call opens the device’s dialer only after a confirmation step. Local phone apps may show their own confirmation.
 
-Personal emergency information may contain sensitive health or address details. Contacts, personal notes, configured numbers, check-in state, and checklist data are stored in browser `localStorage`, which is not encrypted and may be visible to someone with access to the device or browser profile. Data can be lost if browser storage is cleared. Nothing is uploaded to a server by this prototype.
+Personal emergency information may contain sensitive health or address details. Contacts, personal notes, configured numbers, check-in state, and checklist data are stored in browser `localStorage`, which is not encrypted and may be visible to someone with access to the device or browser profile. Data can be lost if browser storage is cleared. When SMS SOS is configured and you confirm an alert, opted-in contact numbers and your available location are sent to the backend and SMS provider.
 
 The Safety Assistant uses transparent TypeScript rules based on the answers selected in its questionnaire. It is not AI/ML, verified danger detection, a prediction, or a guarantee of safety. It does not save answers, automatically escalate, contact people, or share personal information. In an immediate emergency, contact local emergency services directly.
 
@@ -59,3 +59,19 @@ The Safety Assistant uses transparent TypeScript rules based on the answers sele
 - Provide stronger local privacy controls and a clear-data workflow.
 - Add automated accessibility and cross-browser checks.
 - If this evolves into a real alert product, design and thoroughly verify secure, consent-based notification and background reminder services before use.
+
+## Enable SMS SOS
+
+The SOS flow can send SMS through a separate Node API and Twilio. It will not send until the owner configures both Render services and the Twilio credentials. The frontend never contains the Twilio secret.
+
+1. Create a Twilio account and SMS-capable sender number. Confirm that every recipient has agreed to receive SOS messages. Trial accounts may limit recipients.
+2. Deploy the API as a Render Node web service from this repository. Use build command `npm ci` and start command `npm run start:api`.
+3. Add these API environment variables in Render:
+   - `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, and `TWILIO_FROM_NUMBER` from Twilio.
+   - `SOS_API_KEY`, a long random secret.
+   - `SOS_ALLOWED_RECIPIENTS`, comma-separated opted-in phone numbers in E.164 format, such as `+14155552671`.
+   - `SOS_ALLOWED_ORIGIN`, the exact HTTPS URL of the deployed frontend.
+4. In the Render Static Site settings, add `VITE_SOS_API_URL` with the API service's public HTTPS URL, then rebuild the site.
+5. Save each opted-in phone number in the app's Trusted Contacts page using international format, and check that the contact agreed to receive SOS texts. In the SOS dialog, paste the API key from the Render API environment settings. It is kept in session storage for that tab only.
+
+The API checks the access key and only sends to numbers present in both the browser's trusted contacts and the server allowlist. A successful response means Twilio accepted the request; it does not confirm carrier delivery. This prototype is not an emergency service. Do not rely on it as the only way to get help.

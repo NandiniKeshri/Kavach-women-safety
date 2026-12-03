@@ -1,9 +1,38 @@
 services:
   - type: web
+    name: kavach-sos-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm run start:api
+    envVars:
+      - key: SOS_API_KEY
+        sync: false
+      - key: SOS_ALLOWED_RECIPIENTS
+        sync: false
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_FROM_NUMBER
+        sync: false
+      - key: SOS_ALLOWED_ORIGIN
+        fromService:
+          name: kavach-women-safety
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
+
+  - type: web
     name: kavach-women-safety
     runtime: static
     buildCommand: npm ci && npm run build
     staticPublishPath: ./dist
+    envVars:
+      - key: VITE_SOS_API_URL
+        fromService:
+          name: kavach-sos-api
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
     routes:
       - type: rewrite
         source: /*
